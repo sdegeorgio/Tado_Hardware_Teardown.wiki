@@ -1,7 +1,7 @@
 Welcome to the Tado_Playground wiki!
 
 I was fed up with there being no solution to the poor coverage of the Tado Internet Bridge device.  I tried placing it in many different locations within my home but it would never connect to all devices at once.  There are two solutions I came up with:
-1. Improve the RF range, or
+1. Improve the RF range by redeveloping the hardware, or
 2. Develop a repeater device
 Option 1 would likely be too costly to develop in terms of time and money, and option 2 would be too time consuming, so I opted to look into both a little deeper before making a decision.
 To begin with, the Tado Internet Bridge would need to be reverse engineered to understand the hardware design and communication protocols used within the device.  Pulling it apart you can see the following:
