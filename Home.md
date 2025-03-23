@@ -1,0 +1,38 @@
+Welcome to the Tado_Playground wiki!
+
+I was fed up with there being no solution to the poor coverage of the Tado Internet Bridge device.  I tried placing it in many different locations within my home but it would never connect to all devices at once.  There are two solutions I came up with:
+1. Improve the RF range, or
+2. Develop a repeater device
+Option 1 would likely be too costly to develop in terms of time and money, and option 2 would be too time consuming, so I opted to look into both a little deeper before making a decision.
+To begin with, the Tado Internet Bridge would need to be reverse engineered to understand the hardware design and communication protocols used within the device.  Pulling it apart you can see the following:
+
+The hardware consists of:
+
+* [STM32F411CEU6 ](https://www.st.com/resource/en/datasheet/stm32f411ce.pdf)microcontroller
+* [TI CC110L ](https://www.ti.com/lit/ds/symlink/cc110l.pdf)RF interface tuned to 868MHz
+* [ENC28J60-I/ML](https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/DataSheets/39662e.pdf) 10BASE-T Ethernet controller / MAC / PHY
+
+Hardware block diagram
+
+RF and Antenna path
+The 868MHz antenna is a compact [helical antenna developed by TI](https://www.ti.com/lit/an/swra416/swra416.pdf). By the datasheet's own admission, the efficiency is poor which ensures the range of the Internet Bridge device is less than it could be had a less space constrained design been used.
+The differential RF output of the CC1101L, pins 12 and 13 feed a balun to provide a single ended feed to the antenna.  The RF signal passes through an insert-to-break Murata MM8130-2600 SWF connector, through a three element matching circuit and onto the antenna.
+
+RF Test Connector Analysis
+When connecting an analyser to the RF test connector it was observed no RF output.  Upon further investigation it was found that the RF test connector is positioned in an unusual orientation; when the test probe is plugged into the RF test connector, the CC110L is disconnected and the test probe is connected to the antenna.
+
+One solution to improving the signal range might be to reverse the orientation of the test connector, and plug in an external dipole antenna.
+A cable such as [MXHS83QE3000](https://www.digikey.co.uk/en/products/detail/murata-electronics/MXHS83QE3000/1775923) SWF to SMA connector may be used along with appropriate SMA gender changer to an 868MHz dipole antenna.
+Packet sniffing - Test points
+To understand the configuration of the CC110L, there are two options:
+
+1. Connect a logic analyser to the SPI interface between the CC110L and the STM32F411CEU6 host MCU.  Sniff the frames between the two devices, and using the datasheets figure out what the configuration registers are set to.
+2. Connect a [TI CC-DEBUGGER](https://www.ti.com/tool/CC-DEBUGGER) to the SPI interface between the CC110L and the STM32F411CEU6 host MCU after the CC110L has been configured.  Use SmartRF Studio to read and analyse the configuration.
+
+For both options the respective test points needed to be found.  For the second option the STM32 would need to be taken out of circuit.
+
+Logic analyser
+Logic analyser capture of STM32F411CEU6 to CC1101 SPI interface.
+RF Parameters
+Frequency band: 868MHz
+Bandwidth:
