@@ -11,7 +11,7 @@ To begin with, the Tado Internet Bridge would need to be reverse engineered to u
 
 | Top side             |  Bottom side |
 |---|---|
-| <a href="https://github.com/sdegeorgio/Tado_Playground/blob/main/img/Internet_bridge/Tado%20Internet%20bridge%20-%20PCB%20top%201.png"><img src="https://github.com/sdegeorgio/Tado_Playground/blob/main/img/Internet_bridge/Tado%20Internet%20bridge%20-%20PCB%20top%201.png" alt="PCB top side" width="300"></a> | <a href="><img src="https://github.com/sdegeorgio/Tado_Playground/blob/main/img/Internet_bridge/Tado%20Internet%20bridge%20PCB%20-%20bottom%201.png" alt="PCB top side" width="300"></a> |
+| <a href="https://github.com/sdegeorgio/Tado_Playground/blob/main/img/Internet_bridge/Tado%20Internet%20bridge%20-%20PCB%20top%201.png"><img src="https://github.com/sdegeorgio/Tado_Playground/blob/main/img/Internet_bridge/Tado%20Internet%20bridge%20-%20PCB%20top%201.png" alt="PCB top side" width="300"></a> | <a href="https://github.com/sdegeorgio/Tado_Playground/blob/main/img/Internet_bridge/Tado%20Internet%20bridge%20PCB%20-%20bottom%201.png"><img src="https://github.com/sdegeorgio/Tado_Playground/blob/main/img/Internet_bridge/Tado%20Internet%20bridge%20PCB%20-%20bottom%201.png" alt="PCB top side" width="300"></a> |
 
 The hardware consists of:
 
