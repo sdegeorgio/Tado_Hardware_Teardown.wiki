@@ -28,20 +28,21 @@ The 868MHz antenna is a compact [helical antenna developed by TI](https://www.ti
 The differential RF output of the CC1101L, pins 12 and 13 feed a balun to provide a single ended feed to the antenna.  The RF signal passes through an insert-to-break connector which could be either:
 
 * [Murata MM8130-2600 SWF connector](https://www.murata.com/-/media/webrenewal/support/library/catalog/products/connector/o30e.ashx?la=en&cvid=20230202042145000000)
-* [I-Pex MHF®-SW23](https://www.i-pex.com/sites/default/files/downloads/pdf/CATALOG_MHF-SW23_PLUG_E.pdf)
-
-Finally the signal passes through a three element matching circuit and onto the antenna.
+* [I-Pex MHF®-SW23](https://www.i-pex.com/sites/default/files/downloads/pdf/CATALOG_MHF-SW23_PLUG_E.pdf) from [Digikey](https://www.digikey.co.uk/en/products/detail/i-pex/20549-001E/22108821) and [probe 90582-0300](https://www.digikey.co.uk/en/products/detail/i-pex/90582-0300/25819269?s=N4IgTCBcDaIJwAYCsAOMBaBBmBCQF0BfIA)
 
 <a href="https://github.com/sdegeorgio/Tado_Playground/blob/main/img/Internet_bridge/Tado%20Internet%20bridge%20PCB%20-%20RF%20chain.png">
 <img src="https://github.com/sdegeorgio/Tado_Playground/blob/main/img/Internet_bridge/Tado%20Internet%20bridge%20PCB%20-%20RF%20chain.png" alt_text="RF test connector" width=400></a>
 
+Finally the signal passes through a three element matching circuit and onto the antenna.
+
 # RF Test Connector Analysis
 When connecting an analyser to the RF test connector it was observed no RF output.  Upon further investigation it was found that the RF test connector is positioned in an unusual orientation; when the test probe is plugged into the RF test connector, the CC110L is disconnected and the test probe is connected to the antenna.
+
+**Note:** This could be because the Murata cable was used and the connector is actually I-Pex.
 
 |Test probe disconnected|Test probe connected|
 |---|---|
 |<a href="https://github.com/sdegeorgio/Tado_Playground/blob/main/img/Internet_bridge/Tado%20Internet%20Bridge%20-%20RF%20Test%20Connector.png"><img src="https://github.com/sdegeorgio/Tado_Playground/blob/main/img/Internet_bridge/Tado%20Internet%20Bridge%20-%20RF%20Test%20Connector.png" alt_text="RF test connector" width=400></a>|<a href="https://github.com/sdegeorgio/Tado_Playground/blob/main/img/Internet_bridge/Tado%20Internet%20Bridge%20-%20RF%20Test%20Connector%20Probe.png"><img src="https://github.com/sdegeorgio/Tado_Playground/blob/main/img/Internet_bridge/Tado%20Internet%20Bridge%20-%20RF%20Test%20Connector%20Probe.png" alt_text="RF test connector" width=400></a>|
-
 
 One solution to improving the signal range might be to reverse the orientation of the test connector, and plug in an external dipole antenna.
 A cable such as [MXHS83QE3000](https://www.digikey.co.uk/en/products/detail/murata-electronics/MXHS83QE3000/1775923) SWF to SMA connector may be used along with appropriate SMA gender changer to an 868MHz dipole antenna.
