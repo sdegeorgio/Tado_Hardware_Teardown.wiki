@@ -28,7 +28,7 @@ The 868MHz antenna is a compact [helical antenna developed by TI](https://www.ti
 The differential RF output of the CC1101L, pins 12 and 13 feed a balun to provide a single ended feed to the antenna.  The RF signal passes through an insert-to-break connector which could be either:
 
 * [Murata MM8130-2600 SWF connector](https://www.murata.com/-/media/webrenewal/support/library/catalog/products/connector/o30e.ashx?la=en&cvid=20230202042145000000) and [test probe cable MXHS83QE3000](https://www.digikey.co.uk/en/products/detail/murata-electronics/MXHS83QE3000/1775923)
-* [I-Pex MHF®-SW23](https://www.i-pex.com/sites/default/files/downloads/pdf/CATALOG_MHF-SW23_PLUG_E.pdf) from [Digikey](https://www.digikey.co.uk/en/products/detail/i-pex/20549-001E/22108821) and [probe 90582-0300](https://www.digikey.co.uk/en/products/detail/i-pex/90582-0300/25819269?s=N4IgTCBcDaIJwAYCsAOMBaBBmBCQF0BfIA)
+* [I-Pex MHF®-SW23](https://www.i-pex.com/sites/default/files/downloads/pdf/CATALOG_MHF-SW23_PLUG_E.pdf) from [Digikey](https://www.digikey.co.uk/en/products/detail/i-pex/20549-001E/22108821) and [probe 90582-0400](https://www.digikey.co.uk/en/products/detail/i-pex/90582-0400/25819270)
 
 <a href="https://github.com/sdegeorgio/Tado_Playground/blob/main/img/Internet_bridge/Tado%20Internet%20bridge%20PCB%20-%20RF%20chain.png">
 <img src="https://github.com/sdegeorgio/Tado_Playground/blob/main/img/Internet_bridge/Tado%20Internet%20bridge%20PCB%20-%20RF%20chain.png" alt_text="RF test connector" width=400></a>
