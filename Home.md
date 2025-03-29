@@ -23,8 +23,11 @@ The hardware consists of:
 <a href="https://github.com/sdegeorgio/Tado_Playground/blob/main/img/Internet_bridge/Tado%20Internet%20Bridge%20-%20Block%20Diagram.png">
 <img src="https://github.com/sdegeorgio/Tado_Playground/blob/main/img/Internet_bridge/Tado%20Internet%20Bridge%20-%20Block%20Diagram.png" alt_text="Internet bridge block diagram" width=600></a>
 
-# RF and Antenna path
+# RF Hardware
+## Antenna
 The 868MHz antenna is a compact [helical antenna developed by TI](https://www.ti.com/lit/an/swra416/swra416.pdf). By the datasheet's own admission, the efficiency is poor which ensures the range of the Internet Bridge device is less than it could be had a less space constrained design been used.
+
+## RF Path
 The differential RF output of the CC1101L, pins 12 and 13 feed a balun to provide a single ended feed to the antenna.  The RF signal passes through an insert-to-break connector which is likely to be:
 
 * [Murata MM8130-2600 SWF connector](https://www.murata.com/-/media/webrenewal/support/library/catalog/products/connector/o30e.ashx?la=en&cvid=20230202042145000000) and [test probe cable MXHS83QE3000](https://www.digikey.co.uk/en/products/detail/murata-electronics/MXHS83QE3000/1775923)
@@ -34,7 +37,7 @@ The differential RF output of the CC1101L, pins 12 and 13 feed a balun to provid
 
 Finally the signal passes through a three element matching circuit and onto the antenna.
 
-# RF Test Connector Analysis
+## RF Test Connector Analysis
 When connecting an analyser to the RF test connector it was observed no RF output.  Upon further investigation it was found that the RF test connector is positioned in an unusual orientation; when the test probe is plugged into the RF test connector, the CC110L is disconnected and the test probe is connected to the antenna.
 
 
@@ -43,12 +46,14 @@ When connecting an analyser to the RF test connector it was observed no RF outpu
 |<a href="https://github.com/sdegeorgio/Tado_Playground/blob/main/img/Internet_bridge/Tado%20Internet%20Bridge%20-%20RF%20Test%20Connector.png"><img src="https://github.com/sdegeorgio/Tado_Playground/blob/main/img/Internet_bridge/Tado%20Internet%20Bridge%20-%20RF%20Test%20Connector.png" alt_text="RF test connector" width=400></a>|<a href="https://github.com/sdegeorgio/Tado_Playground/blob/main/img/Internet_bridge/Tado%20Internet%20Bridge%20-%20RF%20Test%20Connector%20Probe.png"><img src="https://github.com/sdegeorgio/Tado_Playground/blob/main/img/Internet_bridge/Tado%20Internet%20Bridge%20-%20RF%20Test%20Connector%20Probe.png" alt_text="RF test connector" width=400></a>|
 
 Closely inspecting the RF test connector datasheet the orientation for signal in -> signal out can be observed by looking for the notch in the very centre part of the connector.  The notch indicates the input side of the connector, but in the Tado design the notch is oriented towards the antenna.
+
 <a href="https://github.com/sdegeorgio/Tado_Playground/blob/main/img/Internet_bridge/RF%20Test%20Connector.png"><img src="https://github.com/sdegeorgio/Tado_Playground/blob/main/img/Internet_bridge/RF%20Test%20Connector.png" alt_text="RF test connector" width=400></a>
 
 One solution to improving the signal range might be to reverse the orientation of the test connector, and plug in an external dipole antenna.
 using one of the test probe cables mentioned above along with the appropriate SMA gender changer to an 868MHz dipole antenna.
 
-# Packet sniffing
+# CC110L Configuration Analysis
+## Packet sniffing
 To understand the configuration of the CC110L, there are two options:
 
 1. Connect a logic analyser to the SPI interface between the CC110L and the STM32F411CEU6 host MCU.  Sniff the frames between the two devices, and using the datasheets figure out what the configuration registers are set to.
@@ -56,7 +61,32 @@ To understand the configuration of the CC110L, there are two options:
 
 For both options the respective test points needed to be found and secondly.  For the second option STM32 would need to be taken out of circuit or held in reset so its SPI pins are put in a high impedance state.
 
-# Logic analyser
+## SPI bus test points
+In order to use the CC Debugger or sniff the SPI bus, the CC Debugger user guide and CC110L datasheet were checked to determine the list of test points required.  It was found the R16L244BA is also on the same SPI bus as the CC110L so the CSn pin was added to the list to differentiate the data to/from each of the devices.
+
+<a href="https://github.com/sdegeorgio/Tado_Playground/blob/main/img/Internet_bridge/CC%20Debugger%20to%20CC110L%20connection%20diagram.png"><img src="https://github.com/sdegeorgio/Tado_Playground/blob/main/img/Internet_bridge/CC%20Debugger%20to%20CC110L%20connection%20diagram.png" alt_text="CC Debugger to CC110L Wiring Diagram" width=400></a>
+
+Function | CC110L | STM32
+-- | -- | --
+SPI Serial Clock (SCK) | 1 | 15
+SPI Chip Select (CS) | 7 | 14
+SPI Master Out Slave In (MOSI) | 20 | 17
+SPI Master In Slave Out (MISO) | 2 | 16
+GDO2 / Debug Clock (DC) | 3 | 11 
+GDO0 / Debug Data (DD) | 6 | 10
+GND / VSS | 19 | 23 
+VDD 3V3 | 4 | 24
+nRESET | n/a | 7
+R16L244BA CSn | n/a | 46?
+
+The PCB was carefully reverse engineered to determine the test points needed to attach the logic analyser.  Using Powerpoint (!) to flip between layers, the traces were followed and coloured dots added to indicate respective trace vias between layers.  The following illustrations were drawn up to indicate the test point positions.
+
+|Top side test points|Bottom side test points|
+|---|---|
+|<a href="https://github.com/sdegeorgio/Tado_Playground/blob/main/img/Internet_bridge/Tado%20Internet%20Bridge%20-%20CC110L%20SPI%20Test%20Points%20-%20Top.png"><img src="https://github.com/sdegeorgio/Tado_Playground/blob/main/img/Internet_bridge/Tado%20Internet%20Bridge%20-%20CC110L%20SPI%20Test%20Points%20-%20Top.png" alt_text="CC110L Test Points PCB Top" width=400></a>|<a href="https://github.com/sdegeorgio/Tado_Playground/blob/main/img/Internet_bridge/Tado%20Internet%20Bridge%20-%20CC110L%20SPI%20Test%20Points%20-%20Bottom.png"><img src="https://github.com/sdegeorgio/Tado_Playground/blob/main/img/Internet_bridge/Tado%20Internet%20Bridge%20-%20CC110L%20SPI%20Test%20Points%20-%20Bottom.png" alt_text="CC110L Test Points PCB Bottom" width=400></a>|
+
+
+## Logic analyser
 A Saleae logic analyser was used to capture the communication between the STM32F411CEU6 and CC1101 over the SPI interface.
 The capture is located here: [CC110L SPI at power.sal](https://github.com/sdegeorgio/Tado_Playground/blob/main/Logic%20Captures/CC110L%20SPI%20at%20power.sal).
 
@@ -64,8 +94,8 @@ Looking through the capture it can be see that about 4 seconds, 278 milliseconds
 
 It can be seen a burst write (0x40) is started followed to completion by 47 bytes, IOCFG0 (0x00) through to TEST0 (0x2E).
 
-# RF Parameters
-## Frequency band
+## RF Parameters
+### Frequency band
 Registers FREQ0, 1 and 2 control the radio's operating frequency. <br>
 Lowest carrier frequency <br>
 &emsp;&emsp;&emsp;&emsp; fosc/(2^16) * FREQ registers <br>
@@ -74,3 +104,7 @@ Lowest carrier frequency <br>
 &emsp;&emsp;&emsp;&emsp; = 863,128,168 <br>
                   
 Bandwidth:
+
+
+***
+Teardown and analysis by Stephan de Georgio 2025.
