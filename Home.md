@@ -53,10 +53,23 @@ To understand the configuration of the CC110L, there are two options:
 1. Connect a logic analyser to the SPI interface between the CC110L and the STM32F411CEU6 host MCU.  Sniff the frames between the two devices, and using the datasheets figure out what the configuration registers are set to.
 2. Connect a [TI CC-DEBUGGER](https://www.ti.com/tool/CC-DEBUGGER) to the SPI interface between the CC110L and the STM32F411CEU6 host MCU after the CC110L has been configured.  Use SmartRF Studio to read and analyse the configuration.
 
-For both options the respective test points needed to be found.  For both options the STM32 would need to be taken out of circuit or held in reset so its SPI pins are put in a high impedance state.
+For both options the respective test points needed to be found and secondly.  For the second option STM32 would need to be taken out of circuit or held in reset so its SPI pins are put in a high impedance state.
 
 # Logic analyser
-Logic analyser capture of STM32F411CEU6 to CC1101 SPI interface.
-RF Parameters
-Frequency band: 868MHz
+A Saleae logic analyser was used to capture the communication between the STM32F411CEU6 and CC1101 over the SPI interface.
+The capture is located here: [CC110L SPI at power.sal](https://github.com/sdegeorgio/Tado_Playground/blob/main/Logic%20Captures/CC110L%20SPI%20at%20power.sal).
+
+Looking through the capture it can be see that about 4 seconds, 278 milliseconds 700 microseconds the GDO (DD) pin of the CC110L stops toggling.  Its default configuration of this pin is to output CLK_XOSC/192, so at this point in the capture the IOCFG0 register is being configured.
+
+It can be seen a burst write (0x40) is started followed to completion by 47 bytes, IOCFG0 (0x00) through to TEST0 (0x2E).
+
+# RF Parameters
+## Frequency band
+Registers FREQ0, 1 and 2 control the radio's operating frequency. <br>
+Lowest carrier frequency <br>
+&emsp;&emsp;&emsp;&emsp; fosc/(2^16) * FREQ registers <br>
+&emsp;&emsp;&emsp;&emsp; = 26,000,000 / 65536 * 0x213276 <br>
+&emsp;&emsp;&emsp;&emsp; = 396.73 * 2,175,606 <br>
+&emsp;&emsp;&emsp;&emsp; = 863,128,168 <br>
+                  
 Bandwidth:
