@@ -92,19 +92,25 @@ The capture is located here: [CC110L SPI at power.sal](https://github.com/sdegeo
 
 Looking through the capture it can be see that about 4 seconds, 278 milliseconds 700 microseconds the GDO (DD) pin of the CC110L stops toggling.  Its default configuration of this pin is to output CLK_XOSC/192, so at this point in the capture the IOCFG0 register is being configured.
 
-It can be seen a burst write (0x40) is started followed to completion by 47 bytes, IOCFG0 (0x00) through to TEST0 (0x2E).
+It can be seen a burst write (0x40) is started followed to completion by 47 bytes, IOCFG0 (0x00) through to TEST0 (0x2E).  From this configuration the RF parameters in the next section were calculated.
 
 ## RF Parameters
-### Frequency band
-Registers FREQ0, 1 and 2 control the radio's operating frequency. <br>
-Lowest carrier frequency <br>
-&emsp;&emsp;&emsp;&emsp; fosc/(2^16) * FREQ registers <br>
-&emsp;&emsp;&emsp;&emsp; = 26,000,000 / 65536 * 0x213276 <br>
-&emsp;&emsp;&emsp;&emsp; = 396.73 * 2,175,606 <br>
-&emsp;&emsp;&emsp;&emsp; = 863,128,168 <br>
-                  
-Bandwidth:
+Registers FREQ0, 1 and 2 control the radio's operating frequency.
 
+|Lowest carrier frequency| = fosc/(2^16) * FREQ registers|
+|---|---|
+|| = 26,000,000 / 65536 * 0x213276|
+|| = 396.73 * 2,175,606|
+|| = 863,128,168|
+
+* Frequency: 863.12 MHz
+* Bandwidth: 232.14 kHz
+* Modulation: GFSK (Gaussian Frequency Shift Keying)
+* Deviation: 12.70 kHz
+* Bitrate: 49,987.79 bps
+* Packet Length: 128 bytes
+* Channel Number: 0
+* Device Address: 0
 
 ***
 Teardown and analysis by Stephan de Georgio 2025.
