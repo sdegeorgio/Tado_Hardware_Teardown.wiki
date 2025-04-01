@@ -112,5 +112,7 @@ Registers FREQ0, 1 and 2 control the radio's operating frequency.
 * Channel Number: 0
 * Device Address: 0
 
+At power on a calibration is carried out across channels 0x00 (0) to 0x31 (49), then the channel is set to 0x1A (26).
+
 ***
 Teardown and analysis by Stephan de Georgio 2025.
