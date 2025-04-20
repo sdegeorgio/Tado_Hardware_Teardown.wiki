@@ -96,38 +96,38 @@ It can be seen a burst write (0x40) is started followed to completion by 47 byte
 
 The full register dump is:
 
-Address | Register | Contents
--- | -- | --
-0x00 | IOCFG2 | 0x04
-0x01 | IOCFG1 | 0x2E
-0x02 | IOCFG0 | 0x01
-0x03 | FIFOTHR | 0x03
-0x04 | SYNC1 | 0xD3
-0x05 | SYNC0 | 0x91
-0x06 | PKTLEN | 0x80
-0x07 | PKTCTRL1 | 0x04
-0x08 | PKTCTRL0 | 0x05
-0x09 | ADDR | 0x00
-0x0A | CHANNR | 0x00
-0x0B | FSCTRL1 | 0x18
-0x0C | FSCTRL0 | 0x00
-0x0D | FREQ2 | 0x21
-0x0E | FREQ1 | 0x32
-0x0F | FREQ0 | 0x76
-0x10 | MDMCFG4 | 0xAA
-0x11 | MDMCFG3 | 0xF8
-0x12 | MDMCFG2 | 0x13
-0x13 | MDMCFG1 | 0x22
-0x14 | MDMCFG0 | 0xF8
-0x15 | DEVIATN | 0x40
-0x16 | MCSM2 | 0x07
-0x17 | MCSM1 | 0x3F
-0x18 | MCSM0 | 0x08
-0x19 | FOCCFG | 0x16
-0x1A | BSCFG | 0x6C
-0x1B | AGCCTRL2 | 0x43
-0x1C | AGCCTRL1 | 0x40
-0x1D | AGCCTRL0 | 0x91
+Address | Register | Contents | Meaning
+-- | -- | -- | --
+0x00 | IOCFG2 | 0x04 | GD0 asserts when the RX FIFO has overflowed
+0x01 | IOCFG1 | 0x2E | GD1 high impedance (3-state)
+0x02 | IOCFG0 | 0x01 | Asserts when RX FIFO is filled at or above RX FIFO threshold or end of packet reached
+0x03 | FIFOTHR | 0x03 | Threshold bytes in RX FIFO: 16, bytes in TX FIFO: 49
+0x04 | SYNC1 | 0xD3 | Sync word high byte
+0x05 | SYNC0 | 0x91 | Sync word low byte
+0x06 | PKTLEN | 0x80 | Indicates packet length of packet for fixed packet length mode (not used)
+0x07 | PKTCTRL1 | 0x04 | Status bytes appended to payload of packets, contains the RSSI and CRC OK
+0x08 | PKTCTRL0 | 0x05 | CRC enabled + variable packet length mode
+0x09 | ADDR | 0x00 | Use broadcast address
+0x0A | CHANNR | 0x00 | Channel number, changed to 0x1A (26) later
+0x0B | FSCTRL1 | 0x18 | 609.360 kHz IF frequency
+0x0C | FSCTRL0 | 0x00 | No frequency offset applied
+0x0D | FREQ2 | 0x21 | 
+0x0E | FREQ1 | 0x32 | 
+0x0F | FREQ0 | 0x76 | FREQ0 to FREQ2 sets base frequency of 863.125 MHz
+0x10 | MDMCFG4 | 0xAA | Set channel bandwidth of 135.416 kHz
+0x11 | MDMCFG3 | 0xF8 | Set data rate of 50 kbps
+0x12 | MDMCFG2 | 0x13 | GFSK modulation + 30/32 sync word bits detected
+0x13 | MDMCFG1 | 0x22 | 4x preamble bytes (minimum)
+0x14 | MDMCFG0 | 0xF8 | 199.951 kHz channel spacing
+0x15 | DEVIATN | 0x40 | 25.39kHz deviation to carrier for '0'/'1'
+0x16 | MCSM2 | 0x07 | Default radio state machine
+0x17 | MCSM1 | 0x3F | CCA: If RSSI below threshold unless currently receiving a packet + stay in RX after packet rx + stay in TX after packet tx
+0x18 | MCSM0 | 0x08 | Startup time approximately 149 - 155 μs
+0x19 | FOCCFG | 0x16 | Default settings
+0x1A | BSCFG | 0x6C | Default settings
+0x1B | AGCCTRL2 | 0x43 | Defaults other than 'the highest gain setting cannot be used'
+0x1C | AGCCTRL1 | 0x40 | Default settings
+0x1D | AGCCTRL0 | 0x91 | Default settings
 0x1E | WOREVT1 | 0x87
 0x1F | WOREVT0 | 0x6B
 0x20 | WORCTRL | 0xFB
@@ -157,10 +157,11 @@ Registers FREQ0, 1 and 2 control the radio's operating frequency.
 || = 396.73 * 2,175,606|
 || = 863,128,168|
 
-* Frequency: 863.12 MHz
-* Bandwidth: 232.14 kHz
+* Frequency: 863.125 MHz
+* Bandwidth: 135.416 kHz
 * Modulation: GFSK (Gaussian Frequency Shift Keying)
-* Deviation: 12.70 kHz
+* Channel spacing: 199.951 kHz
+* Deviation: 25.39kHz
 * Bitrate: 49,987.79 bps
 * Packet Length: 128 bytes
 * Channel Number: 0
