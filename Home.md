@@ -149,7 +149,7 @@ Address | Register | Contents | Meaning
 In the logic capture there did not appear to be any reference to setting of the PATABLE at address 0x3E for single byte write, or 0x7E for burst write of the two bytes.
 
 ## RF Parameters
-This is a summary of the important configuration settings:
+This is a summary of the important configuration settings used for sniffing packets:
 
 * Frequency: 863.125 MHz
 * Bandwidth: 135.416 kHz
@@ -157,6 +157,11 @@ This is a summary of the important configuration settings:
 * Channel spacing: 199.951 kHz
 * Deviation: 25.39kHz
 * Bitrate: 49,987.79 bps
+* Sync word bits: 30/32 
+* Sync word 0xd3, 0x91
+* 4 preamble bytes
+* CRC enabled
+* Data whitening: no (whitening not supported by CC110L)
 * Packet Length: 128 bytes
 * Channel Number: 0
 * Device Address: 0
