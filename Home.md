@@ -88,7 +88,7 @@ The PCB was carefully reverse engineered to determine the test points needed to 
 
 ## Logic analyser
 A Saleae logic analyser was used to capture the communication between the STM32F411CEU6 and CC1101 over the SPI interface.
-The capture is located here: [CC110L SPI at power.sal](https://github.com/sdegeorgio/Tado_Playground/blob/main/Logic%20Captures/CC110L%20SPI%20at%20power.sal).
+The capture is located here: [CC110L SPI at power on with security.sal](https://github.com/sdegeorgio/Tado_Playground/blob/main/Logic%20Captures/CC110L%20SPI%20at%20power%20on%20with%20security.sal).
 
 Looking through the capture it can be see that about 4 seconds, 278 milliseconds 700 microseconds the GDO (DD) pin of the CC110L stops toggling.  Its default configuration of this pin is to output CLK_XOSC/192, so at this point in the capture the IOCFG0 register is being configured.
 
