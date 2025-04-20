@@ -94,6 +94,60 @@ Looking through the capture it can be see that about 4 seconds, 278 milliseconds
 
 It can be seen a burst write (0x40) is started followed to completion by 47 bytes, IOCFG0 (0x00) through to TEST0 (0x2E).  From this configuration the RF parameters in the next section were calculated.
 
+The full register dump is:
+
+Address | Register | Contents
+-- | -- | --
+0x00 | IOCFG2 | 0x04
+0x01 | IOCFG1 | 0x2E
+0x02 | IOCFG0 | 0x01
+0x03 | FIFOTHR | 0x03
+0x04 | SYNC1 | 0xD3
+0x05 | SYNC0 | 0x91
+0x06 | PKTLEN | 0x80
+0x07 | PKTCTRL1 | 0x04
+0x08 | PKTCTRL0 | 0x05
+0x09 | ADDR | 0x00
+0x0A | CHANNR | 0x00
+0x0B | FSCTRL1 | 0x18
+0x0C | FSCTRL0 | 0x00
+0x0D | FREQ2 | 0x21
+0x0E | FREQ1 | 0x32
+0x0F | FREQ0 | 0x76
+0x10 | MDMCFG4 | 0xAA
+0x11 | MDMCFG3 | 0xF8
+0x12 | MDMCFG2 | 0x13
+0x13 | MDMCFG1 | 0x22
+0x14 | MDMCFG0 | 0xF8
+0x15 | DEVIATN | 0x40
+0x16 | MCSM2 | 0x07
+0x17 | MCSM1 | 0x3F
+0x18 | MCSM0 | 0x08
+0x19 | FOCCFG | 0x16
+0x1A | BSCFG | 0x6C
+0x1B | AGCCTRL2 | 0x43
+0x1C | AGCCTRL1 | 0x40
+0x1D | AGCCTRL0 | 0x91
+0x1E | WOREVT1 | 0x87
+0x1F | WOREVT0 | 0x6B
+0x20 | WORCTRL | 0xFB
+0x21 | FREND1 | 0x56
+0x22 | FREND0 | 0x10
+0x23 | FSCAL3 | 0xE9
+0x24 | FSCAL2 | 0x2A
+0x25 | FSCAL1 | 0x00
+0x26 | FSCAL0 | 0x1F
+0x27 | Not used | 0x41
+0x28 | Not used | 0x00
+0x29 | Reserved | 0x59
+0x2A | Reserved | 0x7F
+0x2B | Reserved | 0x3F
+0x2C | TEST2 | 0x81
+0x2D | TEST1 | 0x35
+0x2E | TEST0 | 0x09
+
+In the logic capture there did not appear to be any reference to setting of the PATABLE at address 0x3E for single byte write, or 0x7E for burst write of the two bytes.
+
 ## RF Parameters
 Registers FREQ0, 1 and 2 control the radio's operating frequency.
 
@@ -112,7 +166,7 @@ Registers FREQ0, 1 and 2 control the radio's operating frequency.
 * Channel Number: 0
 * Device Address: 0
 
-At power on a calibration is carried out across channels 0x00 (0) to 0x31 (49), then the channel is set to 0x1A (26).
+At power on, a calibration is carried out across channels 0x00 (0) to 0x31 (49), then the channel is set to 0x1A (26).
 
 ***
 Teardown and analysis by Stephan de Georgio 2025.
