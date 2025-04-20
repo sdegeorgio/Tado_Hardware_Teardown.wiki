@@ -111,8 +111,8 @@ Address | Register | Contents | Meaning
 0x0A | CHANNR | 0x00 | Channel number, changed to 0x1A (26) later
 0x0B | FSCTRL1 | 0x18 | 609.360 kHz IF frequency
 0x0C | FSCTRL0 | 0x00 | No frequency offset applied
-0x0D | FREQ2 | 0x21 | 
-0x0E | FREQ1 | 0x32 | 
+0x0D | FREQ2 | 0x21 |
+0x0E | FREQ1 | 0x32 |
 0x0F | FREQ0 | 0x76 | FREQ0 to FREQ2 sets base frequency of 863.125 MHz
 0x10 | MDMCFG4 | 0xAA | Set channel bandwidth of 135.416 kHz
 0x11 | MDMCFG3 | 0xF8 | Set data rate of 50 kbps
