@@ -149,13 +149,7 @@ Address | Register | Contents | Meaning
 In the logic capture there did not appear to be any reference to setting of the PATABLE at address 0x3E for single byte write, or 0x7E for burst write of the two bytes.
 
 ## RF Parameters
-Registers FREQ0, 1 and 2 control the radio's operating frequency.
-
-|Lowest carrier frequency| = fosc/(2^16) * FREQ registers|
-|---|---|
-|| = 26,000,000 / 65536 * 0x213276|
-|| = 396.73 * 2,175,606|
-|| = 863,128,168|
+This is a summary of the important configuration settings:
 
 * Frequency: 863.125 MHz
 * Bandwidth: 135.416 kHz
@@ -168,6 +162,8 @@ Registers FREQ0, 1 and 2 control the radio's operating frequency.
 * Device Address: 0
 
 At power on, a calibration is carried out across channels 0x00 (0) to 0x31 (49), then the channel is set to 0x1A (26).
+
+With a channel spacing of 199.951 kHz, channel 26 would have a frequency of 26 x 0.199,951 + 863.125 = **868.323726 MHz**
 
 ***
 Teardown and analysis by Stephan de Georgio 2025.
