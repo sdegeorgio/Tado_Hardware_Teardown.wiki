@@ -147,7 +147,9 @@ Address | Register | Contents | Meaning
 0x2D | TEST1 | 0x35
 0x2E | TEST0 | 0x09
 
-In the logic capture there did not appear to be any reference to setting of the PATABLE at address 0x3E for single byte write, or 0x7E for burst write of the two bytes.
+The logic capture did not appear to show any reference to setting of the PATABLE at address 0x3E for single byte write, or 0x7E for burst write of the two bytes.  The CC110L datasheet suggests the default power of 8.5dBm would be used, with PATABLE setting of 0xC6 and for multi-layer inductors used in the RF chain this could be pushed up to 10dBm.
+
+**Note:** Perhaps we could modify the STM32 firmware to write this register as part of the register block above, although the range improvement may be negligible, every little helps.
 
 ## RF Parameters
 This is a summary of the important configuration settings used for sniffing packets:
