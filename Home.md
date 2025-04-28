@@ -60,7 +60,7 @@ To understand the configuration of the CC110L, there are two options:
 1. Connect a logic analyser to the SPI interface between the CC110L and the STM32F411CEU6 host MCU.  Sniff the frames between the two devices, and using the datasheets figure out what the configuration registers are set to.
 2. Connect a [TI CC-DEBUGGER](https://www.ti.com/tool/CC-DEBUGGER) to the SPI interface between the CC110L and the STM32F411CEU6 host MCU after the CC110L has been configured.  Use SmartRF Studio to read and analyse the configuration.
 
-For both options the respective test points needed to be found and secondly.  For the second option STM32 would need to be taken out of circuit or held in reset so its SPI pins are put in a high impedance state.
+For both options the respective test points needed to be found.  For the second option STM32 would need to be taken out of circuit or held in reset so its SPI pins are put in a high impedance state.
 
 ## SPI bus test points
 In order to use the CC Debugger or sniff the SPI bus, the CC Debugger user guide and CC110L datasheet were checked to determine the list of test points required.  It was found the R16L244BA is also on the same SPI bus as the CC110L so the CSn pin was added to the list to differentiate the data to/from each of the devices.
