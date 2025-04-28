@@ -187,13 +187,13 @@ Putting the spectrum analyser into zero span mode at 868.33 MHz, the Internet Br
 
 <a href="https://github.com/user-attachments/assets/bcc3fad2-3127-410d-9f38-bd0fbfd1a97c"><img src="https://github.com/user-attachments/assets/bcc3fad2-3127-410d-9f38-bd0fbfd1a97c" alt="868.33 MHz zero span" width="300"/></a>
 
-## Packet Sniffer Software
-### Intro
+# Packet Sniffer Software
+## Intro
 TI provide two versions of their packet sniffer tool.  Version 1 (which is strangely at version 2.18.1) and version 2.  Both versions were tried, version 1 doesn't have direct Wireshark integration, but did successfully sniff packets.  Version 2 does have Wireshark integration but would not sniff packets; it didn't have such a flexible configuration interface as version 1 so assume sync word or other parameters doesn't match the Tado configuration.
 
 A cheap CC1101 433MHz module from eBay was also tried using the [ccSniffer](https://github.com/studiofuga/ccSniffer) but with an 868MHz antenna fitted, but this didn't want to sniff any packets, with the assumption the 433MHz out of band filtering was too good!  If an 868MHz version is found then it can probably be made to work with a modified version of ccSniffer. 
 
-### Working solution
+## Working solution
 The cheapest known working sniffer hardware appeared to be the [CC1111EMK868-915](https://www.ti.com/tool/CC1111EMK868-915), priced at £70.
 
 Go to the [TI PACKET SNIFFER](https://www.ti.com/tool/PACKET-SNIFFER) page and scroll down to the downloads section.
@@ -214,6 +214,7 @@ In the Radio Configuration tab, load the [Tado config CC1111 SmartRF.prs](https:
 
 An example packet capture from the TI packet capture app can be found here: [Tado OTA packet capture.psd](https://github.com/sdegeorgio/Tado_Playground/blob/main/OTA%20Sniffer/TI%20PACKET-SNIFFER/Tado%20OTA%20packet%20capture.psd)
 
+## Capture analysis
 
 ***
 Teardown and analysis by Stephan de Georgio 2025.
