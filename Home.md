@@ -193,8 +193,8 @@ TI provide two versions of their packet sniffer tool.  Version 1 (which is stran
 
 A cheap CC1101 433MHz module from eBay was also tried using the [ccSniffer](https://github.com/studiofuga/ccSniffer) but with an 868MHz antenna fitted, but this didn't want to sniff any packets, with the assumption the 433MHz out of band filtering was too good!  If an 868MHz version is found then it can probably be made to work with a modified version of ccSniffer. 
 
-## Working solution
-The cheapest known working sniffer hardware appeared to be the [CC1111EMK868-915](https://www.ti.com/tool/CC1111EMK868-915), priced at £70.
+## Working solution #1 TI PACKET SNIFFER 2.18.1
+For this option the cheapest known working sniffer hardware appeared to be the [CC1111EMK868-915](https://www.ti.com/tool/CC1111EMK868-915), priced at £70.
 
 Go to the [TI PACKET SNIFFER](https://www.ti.com/tool/PACKET-SNIFFER) page and scroll down to the downloads section.
 * PACKET-SNIFFER-2 — SmartRF Packet Sniffer 2 
@@ -213,6 +213,33 @@ In the Radio Configuration tab, load the [Tado config CC1111 SmartRF.prs](https:
 <img width=500 src='https://github.com/user-attachments/assets/f15c11d8-5533-4119-a297-b4a69d4137a1'>
 
 An example packet capture from the TI packet capture app can be found here: [Tado OTA packet capture.psd](https://github.com/sdegeorgio/Tado_Playground/blob/main/OTA%20Sniffer/TI%20PACKET-SNIFFER/Tado%20OTA%20packet%20capture.psd)
+
+## Working solution #2 TI PACKET SNIFFER 2
+For this option the cheapest known working sniffer hardware appeared to be the [LAUNCHXL-CC1310](https://www.ti.com/tool/LAUNCHXL-CC1310), priced at £32.
+
+This option is slightly more complicated to get running as sniffer firmware has to be modified and re-flashed.  I'll outline the steps to make the modifications.
+
+Go to the [TI PACKET SNIFFER](https://www.ti.com/tool/PACKET-SNIFFER) page and scroll down to the downloads section.
+* **PACKET-SNIFFER-2 — SmartRF Packet Sniffer 2 <--- This one**
+* PACKET-SNIFFER — SmartRF™ Packet Sniffer 2.18.1
+
+Download and install the PACKET-SNIFFER-2 — SmartRF Packet Sniffer 2 software.  The packet sniffer firmware source code for the Launchpad is installed as part of the software install.
+
+Go to the [CCSTUDIO downloads](https://www.ti.com/tool/download/) page and download and install the latest v12x version.  Do NOT install the v20x series as this does not support CC13x0 devices or the sniffer firmware package.  During the install be sure to install the "Wireless Connectivity" package.
+
+Project -> Import CCS Projects, click browse to the "C:\Program Files (x86)\Texas Instruments\SmartRF Tools\SmartRF Packet Sniffer 2\sniffer_fw" folder and click ok.
+
+Right click on the project in the project explorer and click Properties.  Under the General section, choose the CC130F128 device, then click Apply & Close.
+![image](https://github.com/user-attachments/assets/0f79c693-181a-4873-ab80-85f0b74d36ae)
+
+As explained on the page [Migrating from CC1101](https://dev.ti.com/tirex/content/simplelink_cc13x0_sdk_2_20_00_38/docs/proprietary-rf/proprietary-rf-users-guide/proprietary-rf/cc1101-migration.html), the CC1310 uses some different default radio parameters to the CC110L / CC1101 and these must be changed to successfully sniff packets.
+
+* Sync word - This must be changed in the RFProp0_cmdPropTx and RFProp0_cmdPropRx radio parameter structures to 0xD391D391.
+![image](https://github.com/user-attachments/assets/450f98dd-1835-4f04-b019-f1bbcccc9354)
+
+At this point you should be able to build the project and flash it to the Launchpad.
+
+ 
 
 ## Capture analysis
 
