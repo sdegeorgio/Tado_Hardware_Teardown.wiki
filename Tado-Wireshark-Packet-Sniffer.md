@@ -8,5 +8,6 @@ mkdir wsbuild64
 cd wsbuild64
 set WIRESHARK_BASE_DIR=C:\Development\wireshark-libs
 cmake -G "Visual Studio 17 2022" ..\wireshark
+msbuild Wireshark.sln /m /p:Configuration=RelWithDebInfo /p:Platform=x64
 ```
-The build will now complete and the new wireshark.exe will be here and will include access to the TI plugin: C:\Development\wsbuild64\run\RelWithDebInfo
+The build will now complete and the new wireshark.exe will include the TI plugin and will be located here: C:\Development\wsbuild64\run\RelWithDebInfo
