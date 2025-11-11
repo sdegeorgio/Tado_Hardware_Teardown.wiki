@@ -1,6 +1,6 @@
 # Introduction
 
-Welcome to the Tado_Playground wiki!
+Welcome to the Reverse Engineering Tado wiki!
 
 I was fed up with there being no solution to the poor coverage of the Tado Internet Bridge device.  I tried placing it in many different locations within my home but it would never connect to all devices at once.  There are two solutions I came up with:
 1. Improve the RF range by redeveloping the hardware, or
