@@ -23,5 +23,14 @@ Closely inspecting the RF test connector datasheet the orientation for signal in
 
 <a href="https://github.com/sdegeorgio/Tado_Playground/blob/main/img/Internet_bridge/RF%20Test%20Connector.png"><img src="https://github.com/sdegeorgio/Tado_Playground/blob/main/img/Internet_bridge/RF%20Test%20Connector.png" alt_text="RF test connector" width=400></a>
 
+## The Signal Range Fix
 One solution to improving the signal range might be to reverse the orientation of the test connector, and plug in an external dipole antenna.
-using one of the test probe cables mentioned above along with the appropriate SMA gender changer to an 868MHz dipole antenna.
+using one of the test probe cables mentioned above along with the appropriate SMA gender changer to an 868MHz antenna.
+
+The test connector was removed and a replacement fitted in the correct orientation, note the notch in the centre is now to the left side towards the CC110L:
+
+<a href="https://github.com/sdegeorgio/Tado_Playground/blob/main/img/Internet_bridge/Tado%20Internet%20Bridge%20-%20RF%20Test%20Connector%20Probe%20Corrected.png"><img src="https://github.com/sdegeorgio/Tado_Playground/blob/main/img/Internet_bridge/Tado%20Internet%20Bridge%20-%20RF%20Test%20Connector%20Probe%20Corrected.png" alt_text="RF test connector reversed" width=300></a>
+
+A test connector with 868MHz dipole antenna was connected and it was found the range of the device improved by a factor of about 50%!
+
+<a href="https://github.com/sdegeorgio/Tado_Playground/blob/main/img/Internet_bridge/Tado%20Internet%20Bridge%20-%20External%20Antenna%20Connected.png"><img src="https://github.com/sdegeorgio/Tado_Playground/blob/main/img/Internet_bridge/Tado%20Internet%20Bridge%20-%20External%20Antenna%20Connected.png" alt_text="RF test connector with antenna" width=400></a>
