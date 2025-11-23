@@ -1,3 +1,6 @@
+# Introduction
+The CC110L is the RF transceiver which translates packets sent over its SPI bus to 868MHz over-the-air packets.  This page describes the register configuration in the CC110L which sets up the common RF parameters devices on a Tado network use to communicate with one another.
+
 # SPI bus sniffing
 To understand the configuration of the CC110L, there are two options:
 
