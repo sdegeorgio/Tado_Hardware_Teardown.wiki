@@ -1,0 +1,96 @@
+# SPI bus sniffing
+To understand the configuration of the CC110L, there are two options:
+
+1. Connect a logic analyser to the SPI interface between the CC110L and the STM32F411CEU6 host MCU.  Sniff the frames between the two devices, and using the datasheets figure out what the configuration registers are set to.
+2. Connect a [TI CC-DEBUGGER](https://www.ti.com/tool/CC-DEBUGGER) to the SPI interface between the CC110L and the STM32F411CEU6 host MCU after the CC110L has been configured.  Use SmartRF Studio to read and analyse the configuration.
+
+For both options the respective test points needed to be found.  For the second option STM32 would need to be taken out of circuit or held in reset so its SPI pins are put in a high impedance state.
+
+# SPI bus test points
+In order to use the CC Debugger or sniff the SPI bus, the CC Debugger user guide and CC110L datasheet were checked to determine the list of test points required.  It was found the R16L244BA is also on the same SPI bus as the CC110L so the CSn pin was added to the list to differentiate the data to/from each of the devices.
+
+<a href="https://github.com/sdegeorgio/Tado_Playground/blob/main/img/Internet_bridge/CC%20Debugger%20to%20CC110L%20connection%20diagram.png"><img src="https://github.com/sdegeorgio/Tado_Playground/blob/main/img/Internet_bridge/CC%20Debugger%20to%20CC110L%20connection%20diagram.png" alt_text="CC Debugger to CC110L Wiring Diagram" width=400></a>
+
+Function | CC110L | STM32
+-- | -- | --
+SPI Serial Clock (SCK) | 1 | 15
+SPI Chip Select (CS) | 7 | 14
+SPI Master Out Slave In (MOSI) | 20 | 17
+SPI Master In Slave Out (MISO) | 2 | 16
+GDO2 / Debug Clock (DC) | 3 | 11 
+GDO0 / Debug Data (DD) | 6 | 10
+GND / VSS | 19 | 23 
+VDD 3V3 | 4 | 24
+nRESET | n/a | 7
+R16L244BA CSn | n/a | 46?
+
+The PCB was carefully reverse engineered to determine the test points needed to attach the logic analyser.  Using Powerpoint (!) to flip between layers, the traces were followed and coloured dots added to indicate respective trace vias between layers.  The following illustrations were drawn up to indicate the test point positions.
+
+|Top side test points|Bottom side test points|
+|---|---|
+|<a href="https://github.com/sdegeorgio/Tado_Playground/blob/main/img/Internet_bridge/Tado%20Internet%20Bridge%20-%20CC110L%20SPI%20Test%20Points%20-%20Top.png"><img src="https://github.com/sdegeorgio/Tado_Playground/blob/main/img/Internet_bridge/Tado%20Internet%20Bridge%20-%20CC110L%20SPI%20Test%20Points%20-%20Top.png" alt_text="CC110L Test Points PCB Top" width=400></a>|<a href="https://github.com/sdegeorgio/Tado_Playground/blob/main/img/Internet_bridge/Tado%20Internet%20Bridge%20-%20CC110L%20SPI%20Test%20Points%20-%20Bottom.png"><img src="https://github.com/sdegeorgio/Tado_Playground/blob/main/img/Internet_bridge/Tado%20Internet%20Bridge%20-%20CC110L%20SPI%20Test%20Points%20-%20Bottom.png" alt_text="CC110L Test Points PCB Bottom" width=400></a>|
+
+
+# Logic analyser
+A Saleae logic analyser was used to capture the communication between the STM32F411CEU6 and CC1101 over the SPI interface.
+The capture is located here: [CC110L SPI at power on with security.sal](https://github.com/sdegeorgio/Tado_Playground/blob/main/Logic%20Captures/CC110L%20SPI%20at%20power%20on%20with%20security.sal).
+
+Looking through the capture it can be see that about 4 seconds, 278 milliseconds 700 microseconds the GDO (DD) pin of the CC110L stops toggling.  Its default configuration of this pin is to output CLK_XOSC/192, so at this point in the capture the IOCFG0 register is being configured.
+
+It can be seen a burst write (0x40) is started followed to completion by 47 bytes, IOCFG0 (0x00) through to TEST0 (0x2E).  From this configuration the RF parameters in the next section were calculated.
+
+The full register dump is:
+
+Address | Register | Contents | Meaning
+-- | -- | -- | --
+0x00 | IOCFG2 | 0x04 | GD0 asserts when the RX FIFO has overflowed
+0x01 | IOCFG1 | 0x2E | GD1 high impedance (3-state)
+0x02 | IOCFG0 | 0x01 | Asserts when RX FIFO is filled at or above RX FIFO threshold or end of packet reached
+0x03 | FIFOTHR | 0x03 | Threshold bytes in RX FIFO: 16, bytes in TX FIFO: 49
+0x04 | SYNC1 | 0xD3 | Sync word high byte
+0x05 | SYNC0 | 0x91 | Sync word low byte
+0x06 | PKTLEN | 0x80 | Indicates packet length of packet for fixed packet length mode (not used)
+0x07 | PKTCTRL1 | 0x04 | Status bytes appended to payload of packets, contains the RSSI and CRC OK
+0x08 | PKTCTRL0 | 0x05 | CRC enabled + variable packet length mode
+0x09 | ADDR | 0x00 | Use broadcast address
+0x0A | CHANNR | 0x00 | Channel number, changed to 0x1A (26) later
+0x0B | FSCTRL1 | 0x18 | 609.360 kHz IF frequency
+0x0C | FSCTRL0 | 0x00 | No frequency offset applied
+0x0D | FREQ2 | 0x21 |
+0x0E | FREQ1 | 0x32 |
+0x0F | FREQ0 | 0x76 | FREQ0 to FREQ2 sets base frequency of 863.125 MHz
+0x10 | MDMCFG4 | 0xAA | Set channel bandwidth of 135.416 kHz
+0x11 | MDMCFG3 | 0xF8 | Set data rate of 50 kbps
+0x12 | MDMCFG2 | 0x13 | GFSK modulation + 30/32 sync word bits detected
+0x13 | MDMCFG1 | 0x22 | 4x preamble bytes (minimum)
+0x14 | MDMCFG0 | 0xF8 | 199.951 kHz channel spacing
+0x15 | DEVIATN | 0x40 | 25.39kHz deviation to carrier for '0'/'1'
+0x16 | MCSM2 | 0x07 | Default radio state machine
+0x17 | MCSM1 | 0x3F | CCA: If RSSI below threshold unless currently receiving a packet + stay in RX after packet rx + stay in TX after packet tx
+0x18 | MCSM0 | 0x08 | Startup time approximately 149 - 155 μs
+0x19 | FOCCFG | 0x16 | Default settings
+0x1A | BSCFG | 0x6C | Default settings
+0x1B | AGCCTRL2 | 0x43 | Defaults other than 'the highest gain setting cannot be used'
+0x1C | AGCCTRL1 | 0x40 | Default settings
+0x1D | AGCCTRL0 | 0x91 | Default settings
+0x1E | WOREVT1 | 0x87
+0x1F | WOREVT0 | 0x6B
+0x20 | WORCTRL | 0xFB
+0x21 | FREND1 | 0x56
+0x22 | FREND0 | 0x10
+0x23 | FSCAL3 | 0xE9
+0x24 | FSCAL2 | 0x2A
+0x25 | FSCAL1 | 0x00
+0x26 | FSCAL0 | 0x1F
+0x27 | Not used | 0x41
+0x28 | Not used | 0x00
+0x29 | Reserved | 0x59
+0x2A | Reserved | 0x7F
+0x2B | Reserved | 0x3F
+0x2C | TEST2 | 0x81
+0x2D | TEST1 | 0x35
+0x2E | TEST0 | 0x09
+
+The logic capture did not appear to show any reference to setting of the PATABLE at address 0x3E for single byte write, or 0x7E for burst write of the two bytes.  The CC110L datasheet suggests the default power of 8.5dBm would be used, with PATABLE setting of 0xC6 and for multi-layer inductors used in the RF chain this could be pushed up to 10dBm.
+
+**Note:** Perhaps we could modify the STM32 firmware to write this register as part of the register block above, although the range improvement may be negligible, every little helps.
