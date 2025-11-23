@@ -11,26 +11,8 @@ To begin with, the Tado Internet Bridge would need to be reverse engineered to u
 
 Breaking the design into several sections
 
-* Inside the device - General teardown and analysis of the PCB
+* [Inside the Internet Bridge](Inside-the-Internet-Bridge) - General teardown and analysis of the PCB
 * [RF Hardware](RF-Hardware) - Description of the 868MHz hardware and how to improve range by modifying the hardware.
-
-# Inside the device
-Pulling it apart you can see the following:
-
-
-| Top side             |  Bottom side |
-|---|---|
-| <a href="https://github.com/sdegeorgio/Tado_Playground/blob/main/img/Internet_bridge/Tado%20Internet%20bridge%20-%20PCB%20top%201.png"><img src="https://github.com/sdegeorgio/Tado_Playground/blob/main/img/Internet_bridge/Tado%20Internet%20bridge%20-%20PCB%20top%201.png" alt="PCB top side" width="300"></a> | <a href="https://github.com/sdegeorgio/Tado_Playground/blob/main/img/Internet_bridge/Tado%20Internet%20bridge%20PCB%20-%20bottom%201.png"><img src="https://github.com/sdegeorgio/Tado_Playground/blob/main/img/Internet_bridge/Tado%20Internet%20bridge%20PCB%20-%20bottom%201.png" alt="PCB top side" width="300"></a> |
-
-The hardware consists of:
-
-* [STM32F411CEU6 ](https://www.st.com/resource/en/datasheet/stm32f411ce.pdf)microcontroller
-* [TI CC110L ](https://www.ti.com/lit/ds/symlink/cc110l.pdf)RF interface tuned to 868MHz
-* [ENC28J60-I/ML](https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/DataSheets/39662e.pdf) 10BASE-T Ethernet controller / MAC / PHY
-
-# Hardware block diagram
-<a href="https://github.com/sdegeorgio/Tado_Playground/blob/main/img/Internet_bridge/Tado%20Internet%20Bridge%20-%20Block%20Diagram.png">
-<img src="https://github.com/sdegeorgio/Tado_Playground/blob/main/img/Internet_bridge/Tado%20Internet%20Bridge%20-%20Block%20Diagram.png" alt_text="Internet bridge block diagram" width=600></a>
 
 # CC110 Register Configuration
 ## SPI bus sniffing
