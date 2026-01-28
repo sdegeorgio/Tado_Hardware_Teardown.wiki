@@ -27,7 +27,7 @@ Closely inspecting the RF test connector datasheet the orientation for signal in
 One solution to improving the signal range might be to reverse the orientation of the test connector, and plug in an external dipole antenna.
 using one of the test probe cables mentioned above along with the appropriate SMA gender changer to an 868MHz antenna.
 
-The test connector was removed and a replacement fitted in the correct orientation, note the notch in the centre is now to the left side towards the CC110L:
+The test connector was removed and a replacement fitted ([Digikey part 490-4981-1-ND / Murata MM8130-2600RA2](https://www.digikey.co.uk/en/products/detail/murata-electronics/MM8130-2600RA2/1775922?s=N4IgTCBcDaICwE4AMBaRAOAjCgbCgdgCYgC6AvkA)) in the correct orientation, note the notch in the centre is now to the left side towards the CC110L:
 
 <a href="https://github.com/sdegeorgio/Tado_Playground/blob/main/img/Internet_bridge/Tado%20Internet%20Bridge%20-%20RF%20Test%20Connector%20Probe%20Corrected.png"><img src="https://github.com/sdegeorgio/Tado_Playground/blob/main/img/Internet_bridge/Tado%20Internet%20Bridge%20-%20RF%20Test%20Connector%20Probe%20Corrected.png" alt_text="RF test connector reversed" width=300></a>
 
