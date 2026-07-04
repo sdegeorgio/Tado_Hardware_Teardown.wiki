@@ -1,5 +1,3 @@
-# The Tado 868 MHz Link Protocol
-
 Status of This Document: Informational — Protocol Description
 Version: 1.0
 
