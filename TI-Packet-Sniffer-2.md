@@ -46,4 +46,4 @@ Follow the steps in this image to start a capture.
 You should now see Tado packets captured in Wireshark:
 ![image](https://github.com/user-attachments/assets/6e35f3d7-2753-4a04-ac68-f12448d91f84)
 
-Head over to the [Tado Packet Wireshark Dissector](Tado-Packet-Wireshark-Dissector) for work completed so far on packet sniffing.
+Head over to the [Tado 868MHz Packet Wireshark Dissector](Tado-868MHz-Wireshark-dissector) for work completed so far on packet sniffing.
